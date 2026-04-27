@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tushar Chouhan | Android Developer & UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --bg4: #1f1f1f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #888;
+    --accent: #c8f05c;
+    --accent2: #a8d43e;
+    --accent-dim: rgba(200,240,92,0.08);
+    --accent-dim2: rgba(200,240,92,0.15);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,240,92,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    bottom: -300px; left: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,240,92,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,240,92,0.2);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero h1 .line2 { color: var(--accent); }
+
+  .hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2rem 0;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .role-tag {
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    background: var(--bg2);
+    letter-spacing: 0.03em;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 1.2rem 0 3rem;
+  }
+
+  /* ─── EDUCATION ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border2);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 6px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .timeline-year {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.8rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .timeline-card:hover { border-color: var(--border2); transform: translateX(4px); }
+
+  .timeline-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-card .school {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .timeline-card .grade {
+    display: inline-block;
+    margin-top: 0.7rem;
+    padding: 4px 12px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,240,92,0.15);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+  }
+  .skill-card:hover {
+    border-color: rgba(200,240,92,0.25);
+    transform: translateY(-4px);
+    background: var(--bg3);
+  }
+
+  .skill-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,240,92,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  .skill-card h3 {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .skill-card:hover .skill-tag {
+    border-color: var(--border2);
+    color: var(--text);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { border-color: rgba(200,240,92,0.3); transform: translateY(-5px); }
+
+  .project-thumb {
+    height: 200px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(200,240,92,0.12);
+    letter-spacing: -0.05em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-thumb-inner {
+    text-align: center;
+  }
+
+  .project-thumb .tech-stack-visual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .project-thumb .tech-pill {
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  .project-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+
+  .project-num {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-body h3 {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-body p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .p-tech {
+    font-size: 0.73rem;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(200,240,92,0.15);
+    font-weight: 500;
+  }
+
+  .project-link {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .project-link:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+  /* ─── CERTIFICATIONS ─── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    cursor: default;
+  }
+  .cert-card:hover {
+    border-color: rgba(200,240,92,0.25);
+    transform: translateY(-4px);
+    background: var(--bg3);
+  }
+
+  .cert-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,240,92,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1.2rem;
+  }
+
+  .cert-card h3 {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-info h2 span { color: var(--accent); }
+
+  .contact-info p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--border2); }
+
+  .contact-item-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .contact-item-text strong {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* Contact form */
+  .contact-form {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea { height: 120px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  footer span { color: var(--accent); }
+
+  .social-links { display: flex; gap: 1rem; }
+
+  .social-link {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: all 0.2s;
+    background: var(--bg2);
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+  }
+
+  /* ─── CERTS GALLERY ─── */
+  .certs-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .cert-img-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .cert-img-card:hover {
+    border-color: rgba(200,240,92,0.35);
+    transform: translateY(-5px);
+  }
+
+  .cert-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--bg4);
+  }
+
+  .cert-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .cert-img-card:hover .cert-img-wrap img {
+    transform: scale(1.04);
+  }
+
+  .cert-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cert-img-card:hover .cert-overlay {
+    opacity: 1;
+  }
+  .cert-overlay span {
+    background: var(--accent);
+    color: #0a0a0a;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-family: var(--font-head);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .cert-img-info {
+    padding: 1rem 1.25rem;
+  }
+  .cert-img-info h3 {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .cert-img-info p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">TC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary" style="padding: 10px 22px; font-size:0.82rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Available for freelance &amp; full-time work</div>
+    <h1>
+      Hi, I'm<br>
+      <span class="line2">Tushar Chouhan</span>
+    </h1>
+    <div class="hero-roles">
+      <span class="role-tag">Android Developer</span>
+      <span class="role-tag">UI/UX Designer</span>
+      <span class="role-tag">Frontend Designer</span>
+    </div>
+    <p class="hero-desc">
+      I craft high-performance Android applications with Kotlin &amp; Java, design intuitive UI/UX experiences, and build modern web interfaces — turning ideas into polished digital products.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div style="display:flex; gap:14px; margin-top:1.5rem; animation: fadeUp 0.8s ease 0.5s both;">
+      <a href="https://github.com/tc082311" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted);text-decoration:none;border:1px solid var(--border2);padding:8px 16px;border-radius:50px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted)'">⌥ GitHub</a>
+      <a href="https://www.linkedin.com/in/tushar-chouhan-79718a259/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted);text-decoration:none;border:1px solid var(--border2);padding:8px 16px;border-radius:50px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted)'">◈ LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label reveal">Background</div>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="divider reveal"></div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2024 — 2026</div>
+        <div class="timeline-card">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p class="school">Sigma University, Vadodara, India</p>
+          <span class="grade">CGPA: 9.10</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2021 — 2024</div>
+        <div class="timeline-card">
+          <h3>Bachelor of Science in IT (BScIT)</h3>
+          <p class="school">Parul University, Vadodara</p>
+          <span class="grade">CGPA: 8.13</span>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-label reveal">What I Know</div>
+    <h2 class="section-title reveal">Technical Skills</h2>
+    <div class="divider reveal"></div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">📱</div>
+        <h3>Android Development</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Kotlin</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Android SDK</span>
+          <span class="skill-tag">Jetpack Compose</span>
+          <span class="skill-tag">Android Studio</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Material Design</span>
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">Prototyping</span>
+          <span class="skill-tag">User Research</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>Frontend Development</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚙️</div>
+        <h3>Backend & Database</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛠️</div>
+        <h3>Tools & Others</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">Custom UI Animations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">What I've Built</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="divider reveal"></div>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="tech-stack-visual">
+            <span class="tech-pill">Android App</span>
+            <span class="tech-pill">Kotlin</span>
+            <span class="tech-pill">Firebase</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">Project 01</div>
+          <h3>QR Food Ordering App</h3>
+          <p>A native Kotlin app for QR-based food ordering with real-time menu display and kitchen order submission. Integrated Firebase for live order tracking and secure data management.</p>
+          <div class="project-footer">
+            <div class="project-techs">
+              <span class="p-tech">Kotlin</span>
+              <span class="p-tech">Firebase</span>
+              <span class="p-tech">QR</span>
+            </div>
+            <a href="#" class="project-link" title="View Project">→</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="tech-stack-visual">
+            <span class="tech-pill">Android App</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Material UI</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">Project 02</div>
+          <h3>Link Drop</h3>
+          <p>A python webapp for downloding the video while pasting the link of any.</p>
+          <div class="project-footer">
+            <div class="project-techs">
+              <span class="p-tech">Python</span>
+              <span class="p-tech">HTML</span>
+              <span class="p-tech">Css</span>
+              <span class="p-tech">JS</span>
+            </div>
+            <a href="#" class="project-link" title="View Project">→</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="tech-stack-visual">
+            <span class="tech-pill">Full Stack</span>
+            <span class="tech-pill">Kotlin</span>
+            <span class="tech-pill">PHP</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">Project 03</div>
+          <h3>Timetable Management</h3>
+          <p>A Andorid App where it should added the timetable of any things which you have scheduled. </p>
+          <div class="project-footer">
+            <div class="project-techs">
+              <span class="p-tech">Java</span>
+              <span class="p-tech">Xml</span>
+              <span class="p-tech">Firebase</span>
+            </div>
+            <a href="#" class="project-link" title="View Project">→</a>
+          </div>
+        </div>
+
+      </div>
+
+<!-- Project 4 -->
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="tech-stack-visual">
+            <span class="tech-pill">Full Stack</span>
+            <span class="tech-pill">Kotlin</span>
+            <span class="tech-pill">PHP</span>
+          </div>
+        </div>
+      <div class="project-body">
+          <div class="project-num">Project 04</div>
+          <h3>PDF Maker</h3>
+          <p>A Andorid App where selecting the images and making pdf of that images. </p>
+          <div class="project-footer">
+            <div class="project-techs">
+              <span class="p-tech">Kotlin</span>
+              <span class="p-tech">Xml</span>
+              <span class="p-tech">Firebase</span>
+            </div>
+            <a href="#" class="project-link" title="View Project">→</a>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal">Certifications</h2>
+    <div class="divider reveal"></div>
+
+    <div class="certs-gallery">
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_ijrtstm.jpeg', 'IJRTSTM — Research Paper Publication')">
+        <div class="cert-img-wrap">
+          <img src="IJRTSTM.jpeg" alt="IJRTSTM Research Publication" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>IJRTSTM</h3>
+          <p>Research Paper Publication — Context-Aware LLMs</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_techfellows.jpeg', 'Tech Fellow\'s — Internship in Web Development')">
+        <div class="cert-img-wrap">
+          <img src="techfellows.jpeg" alt="Tech Fellows Internship" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>Tech Fellow's</h3>
+          <p>Internship — Web Development (2026)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_arth.jpeg', 'ARTH Consultancy — Internship in Mobile App Development')">
+        <div class="cert-img-wrap">
+          <img src="ARTH Consultancy.jpeg" alt="ARTH Internship" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>ARTH Consultancy</h3>
+          <p>Internship — Mobile App Development (2024)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_parul_expo.jpeg', 'Parul University — International Project Expo 2023')">
+        <div class="cert-img-wrap">
+          <img src="international.jpeg" alt="Parul University Project Expo" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>Parul University</h3>
+          <p>International Project Expo 2023 — GYM Management System</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_iit_bombay.jpeg', 'IIT Bombay — Introduction to Computers Training')">
+        <div class="cert-img-wrap">
+          <img src="IIT Bombay.jpeg" alt="IIT Bombay Certificate" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>IIT Bombay</h3>
+          <p>Introduction to Computers Training (2021)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_scaler.jpeg', 'Scaler Topics — Python Course Excellence')">
+        <div class="cert-img-wrap">
+          <img src="Scaler Topics.jpeg" alt="Scaler Python Certificate" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>Scaler Topics</h3>
+          <p>Certificate of Excellence — Python (Feb 2025)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_sololearn_html.jpeg', 'Sololearn — HTML Course Completion')">
+        <div class="cert-img-wrap">
+          <img src="solo learn.jpeg" alt="Sololearn HTML" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>Sololearn</h3>
+          <p>HTML Course Completion (Dec 2021)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_itronix_os.jpeg', 'ITronix Solutions — Operating System Quiz')">
+        <div class="cert-img-wrap">
+          <img src="ITronix Solutions — Operating System Quiz.jpeg" alt="ITronix OS Quiz" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>ITronix Solutions</h3>
+          <p>Operating System Quiz (Sep 2022)</p>
+        </div>
+      </div>
+
+      <div class="cert-img-card reveal" onclick="openLightbox('cert_itronix_network.jpeg', 'ITronix Solutions — Computer Network Quiz')">
+        <div class="cert-img-wrap">
+          <img src="ITronix Solutions — Computer Network.jpeg" alt="ITronix Network Quiz" loading="lazy" />
+          <div class="cert-overlay"><span>View Certificate</span></div>
+        </div>
+        <div class="cert-img-info">
+          <h3>ITronix Solutions</h3>
+          <p>Computer Network Quiz (Aug 2022)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:999; align-items:center; justify-content:center; padding:2rem;" onclick="closeLightbox()">
+  <div style="position:relative; max-width:900px; width:100%;" onclick="event.stopPropagation()">
+    <button onclick="closeLightbox()" style="position:absolute; top:-44px; right:0; background:transparent; border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:1.2rem; width:36px; height:36px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;">✕</button>
+    <img id="lightbox-img" src="" alt="" style="width:100%; border-radius:12px; display:block;" />
+    <p id="lightbox-title" style="text-align:center; color:rgba(255,255,255,0.6); font-size:0.85rem; margin-top:1rem;"></p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2>Let's Build Something <span>Great Together</span></h2>
+        <p>Have a project in mind or want to collaborate? I'm open to freelance work, full-time opportunities, and exciting collaborations.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <span>Email</span>
+              <strong>2311tusharchouhan@gmail.com</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <span>Phone</span>
+              <strong>+91 7697442987</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <span>Location</span>
+              <strong>Vadodara, Gujarat, India</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Tushar Chouhan</span> — All rights reserved.</p>
+  <div class="social-links">
+    <a href="https://github.com/tc082311" class="social-link" title="GitHub">GH</a>
+    <a href="https://www.linkedin.com/in/tushar-chouhan-79718a259/" class="social-link" title="LinkedIn">in</a>
+    <a href="mailto:2311tusharchouhan@gmail.com" class="social-link" title="Email">@</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, (entry.target.dataset.delay || 0));
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 5) * 80;
+  observer.observe(el);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+function openLightbox(src, title) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-title').textContent = title;
+  const lb = document.getElementById('lightbox');
+  lb.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+</script>
+</body>
+</html>
